@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#390b13">
+<title>Section P12 · 2026 年度报告</title>
+<style>
+:root {
+  --bg:#390b13; --bg-dark:#21070d; --bg-mid:#601522;
+  --red:#8c2935; --red-light:#ad4950;
+  --gold:#d7b77a; --gold-light:#f0d9a8;
+  --cream:#f5eddf; --muted:#c5aa9d;
+  --card:rgba(255,244,226,.075); --line:rgba(224,190,133,.25);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg-dark);color:var(--cream);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+body{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+#app{width:100%;height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 10%,rgba(166,65,66,.25),transparent 42%),radial-gradient(ellipse at 10% 85%,rgba(120,30,44,.3),transparent 40%),linear-gradient(155deg,#5b1520 0%,#390b13 48%,#21070d 100%)}
+#progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:100;background:rgba(255,255,255,.09)}
+#progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .45s ease}
+#top-info{position:fixed;top:16px;left:20px;right:20px;z-index:90;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:10px;letter-spacing:3px;color:rgba(245,237,223,.65)}
+#top-info .brand{color:var(--gold);font-weight:700}
+#dots{position:fixed;right:13px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:11px;z-index:90}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(245,237,223,.32);border:0;cursor:pointer;transition:all .3s}
+.dot.active{height:19px;border-radius:5px;background:var(--gold)}
+#slides{width:100%;height:100%;position:relative}
+.slide{position:absolute;inset:0;width:100%;height:100%;padding:60px 27px 72px;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transform:translateX(35px);transition:opacity .5s ease,transform .5s ease,visibility .5s;scrollbar-width:none;overscroll-behavior:contain}
+.slide::-webkit-scrollbar{display:none}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0);z-index:2}
+.slide.prev{transform:translateX(-35px)}
+.content{width:100%;max-width:520px;margin:0 auto;position:relative}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:15px}
+.chapter{color:var(--gold);font-family:Georgia,serif;font-size:12px;letter-spacing:3px;margin-bottom:12px}
+.section-title{font-size:clamp(26px,7vw,36px);font-weight:600;letter-spacing:2px;line-height:1.4}
+.section-subtitle{margin-top:9px;color:var(--muted);font-size:12px;letter-spacing:2px;line-height:1.8}
+.gold-line{height:1px;width:42px;background:var(--gold);margin:19px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.caption{font-size:11px;color:var(--muted);line-height:1.8;letter-spacing:.5px}
+.serif{font-family:Georgia,"Noto Serif SC",serif}
+.cover{min-height:calc(100svh - 130px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative}
+.cover::before{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(215,183,122,.16);border-radius:50%;right:-125px;top:5%;box-shadow:0 0 0 25px rgba(215,183,122,.025),0 0 0 55px rgba(215,183,122,.02)}
+.cover::after{content:"P12";position:absolute;right:-8px;bottom:8%;font-family:Georgia,serif;font-size:105px;font-weight:bold;color:rgba(215,183,122,.055);pointer-events:none}
+.cover-label{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);letter-spacing:5px;font-size:14px;margin-bottom:38px}
+.cover-label::before{content:"";width:25px;height:1px;background:var(--gold)}
+.cover h1{font-size:clamp(37px,10vw,55px);line-height:1.4;letter-spacing:2px;font-weight:600}
+.cover h1 span{display:block;color:var(--gold-light)}
+.cover-sub{margin-top:20px;font-size:14px;letter-spacing:3px;color:var(--muted)}
+.cover-year{margin-top:65px;color:rgba(215,183,122,.7);font-size:11px;letter-spacing:5px}
+.primary-btn{margin-top:37px;padding:13px 30px;border:1px solid var(--gold);background:rgba(215,183,122,.1);border-radius:30px;color:var(--gold-light);font-size:12px;letter-spacing:2px;cursor:pointer;transition:.3s}
+.primary-btn:active{background:rgba(215,183,122,.25);transform:scale(.97)}
+.cover-deco{position:absolute;bottom:12%;left:0;font-family:Georgia,serif;font-size:12px;letter-spacing:4px;color:rgba(245,237,223,.3)}
+.intro{min-height:calc(100svh - 130px);display:flex;flex-direction:column;justify-content:center}
+.intro-mark{color:var(--gold);font-family:Georgia,serif;font-size:65px;line-height:1;margin-bottom:30px;opacity:.8}
+.intro-text{font-size:clamp(21px,5.5vw,27px);line-height:2;letter-spacing:1px;font-weight:300}
+.intro-text span{color:var(--gold-light)}
+.intro-foot{margin-top:45px;color:var(--muted);font-size:11px;letter-spacing:2px}
+.people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:23px}
+.person-card{padding:9px;background:rgba(255,255,255,.065);border:1px solid rgba(215,183,122,.2);border-radius:14px}
+.person-photo{width:100%;height:145px;background:rgba(0,0,0,.2);border-radius:9px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.person-photo img{width:100%;height:100%;object-fit:contain}
+.person-info{padding:11px 3px 4px}
+.person-group{font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:5px}
+.person-name{font-size:15px;letter-spacing:1px}
+.welcome{margin-top:18px;padding:15px;text-align:center;color:var(--gold-light);font-size:14px;letter-spacing:1px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.memory-block{margin-top:27px}
+.memory-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.memory-heading h3{font-size:18px;letter-spacing:1px}
+.memory-heading span{font-family:Georgia,serif;color:var(--gold);font-size:11px;white-space:nowrap}
+.photo-frame{width:100%;padding:9px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.photo-frame img{display:block;width:100%;height:230px;object-fit:contain;background:rgba(0,0,0,.22);border-radius:9px}
+.memory-desc{margin-top:11px;font-size:12px;color:var(--muted);line-height:2}
+.achievement-slide{padding-bottom:80px}
+.chapter-intro{font-size:13px;color:var(--muted);line-height:2;margin-top:12px}
+.rate-card{margin-top:23px;padding:22px 15px;background:linear-gradient(135deg,rgba(215,183,122,.13),rgba(255,255,255,.035));border:1px solid rgba(215,183,122,.4);border-radius:20px;position:relative;overflow:hidden}
+.rate-label{color:var(--gold-light);font-size:11px;letter-spacing:2px}
+.rate-numbers{display:flex;align-items:center;justify-content:center;gap:10px;margin:21px 0 13px}
+.rate-number{text-align:center;min-width:0}
+.rate-number strong{display:block;font-family:Georgia,serif;font-size:clamp(28px,8vw,39px);font-weight:normal;color:var(--cream);letter-spacing:-1px}
+.rate-number small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.rate-arrow{color:var(--gold);font-size:25px}
+.rate-improve{text-align:center;color:var(--gold-light);font-size:14px;letter-spacing:2px;margin-top:5px}
+.rate-note{text-align:center;color:var(--muted);font-size:10px;margin-top:9px}
+.sub-heading{margin:27px 0 13px;display:flex;align-items:center;gap:11px}
+.sub-heading h3{font-size:17px;letter-spacing:1px;color:var(--cream);white-space:nowrap}
+.sub-heading::after{content:"";height:1px;flex:1;background:var(--line)}
+.quarter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quarter-card{padding:13px 11px;background:rgba(255,255,255,.055);border:1px solid rgba(215,183,122,.17);border-radius:12px}
+.quarter{font-family:Georgia,serif;font-size:20px;color:var(--gold);margin-bottom:12px}
+.award{margin-bottom:12px;line-height:1.65}
+.award:last-child{margin-bottom:0}
+.award strong{display:block;font-size:11px;color:var(--gold-light);font-weight:600;margin-bottom:3px}
+.award span{display:block;color:var(--cream);font-size:11px}
+.pending{color:var(--muted)!important;font-style:italic}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat-card{padding:16px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(215,183,122,.18);border-radius:13px}
+.stat-number{color:var(--gold-light);font-family:Georgia,serif;font-size:30px;line-height:1.3}
+.stat-desc{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
+.contribution-copy{margin:15px 0;font-size:12px;color:var(--muted);line-height:2;padding:13px;border-left:2px solid var(--gold);background:rgba(255,255,255,.035)}
+.overseas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.overseas-card{padding:9px;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:12px}
+.overseas-card img{width:100%;height:110px;object-fit:contain;background:rgba(0,0,0,.2);border-radius:7px}
+.overseas-place{color:var(--gold);font-size:12px;margin:10px 0 5px}
+.overseas-person{font-size:10px;color:var(--muted);line-height:1.7}
+.training-list{display:grid;gap:8px}
+.training-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,.055);border:1px solid rgba(215,183,122,.14);font-size:11px}
+.training-item span{color:var(--muted)}
+.training-item strong{color:var(--gold-light);font-weight:500;text-align:right}
+.wordcloud-wrap{position:relative;margin-top:14px;min-height:215px;overflow:hidden;background:rgba(15,4,8,.18);border-radius:15px;border:1px solid rgba(215,183,122,.1)}
+.wordcloud{position:absolute;inset:0}
+.cloud-word{position:absolute;color:rgba(240,217,168,.17);white-space:nowrap;font-family:Georgia,serif;pointer-events:none;user-select:none}
+.cloud-caption{position:relative;z-index:2;min-height:215px;display:flex;justify-content:center;align-items:center;text-align:center;padding:25px;color:rgba(245,237,223,.85);font-size:13px;line-height:2;letter-spacing:1px;background:radial-gradient(ellipse,rgba(57,11,19,.68),transparent 75%)}
+.travel-photo{margin-top:22px}
+.travel-photo img{width:100%;height:320px;object-fit:contain;background:rgba(0,0,0,.25);border-radius:11px}
+.travel-title{margin-top:18px;font-size:17px;color:var(--gold-light);letter-spacing:2px}
+.travel-copy{margin-top:17px;font-size:15px;line-height:2.2;letter-spacing:.5px}
+.travel-copy span{color:var(--gold-light)}
+.travel-end{margin-top:27px;font-family:Georgia,serif;font-size:11px;color:var(--gold);letter-spacing:3px}
+
+/* 年度关键词：三层词云 */
+.keyword-page{min-height:calc(100svh - 140px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.word-cloud{width:100%;max-width:440px;margin:35px auto 0;padding:25px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:27px}
+.cloud-main{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(85px,24vw,118px);font-weight:700;letter-spacing:15px;padding-left:15px;line-height:1.25;color:var(--gold-light);text-shadow:0 0 20px rgba(215,183,122,.25),0 0 55px rgba(215,183,122,.12);position:relative;white-space:nowrap}
+.cloud-main::before,.cloud-main::after{content:"✦";position:absolute;font-size:13px;color:var(--gold);font-weight:normal}
+.cloud-main::before{left:-20px;top:20%}
+.cloud-main::after{right:-15px;bottom:20%}
+.cloud-secondary{width:100%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px 25px;padding:0 5px}
+.cloud-secondary span{font-size:clamp(21px,6vw,27px);font-weight:500;letter-spacing:3px;white-space:nowrap;color:var(--cream)}
+.cloud-secondary span:nth-child(2n){color:var(--gold-light)}
+.cloud-middle{width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 22px;padding:5px 8px}
+.cloud-middle span{font-size:15px;letter-spacing:2px;white-space:nowrap;color:rgba(245,237,223,.76)}
+.cloud-middle span:nth-child(3n){color:#d9a5a7}
+.cloud-middle span:nth-child(3n + 1){color:var(--gold)}
+.keyword-footer{margin-top:48px;padding-top:20px;width:100%;border-top:1px solid var(--line);color:var(--muted);font-size:12px;letter-spacing:3px;text-align:center}
+.final-page{min-height:calc(100svh - 140px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.final-star{color:var(--gold);font-size:36px;margin-bottom:35px;animation:twinkle 2.5s ease-in-out infinite}
+.final-page h2{font-size:clamp(28px,8vw,39px);line-height:1.8;letter-spacing:3px}
+.final-page h2 span{color:var(--gold-light)}
+.final-copy{margin-top:27px;color:var(--muted);font-size:13px;line-height:2.3;letter-spacing:2px}
+.final-line{width:40px;height:1px;background:var(--gold);margin:30px auto}
+.final-sign{color:rgba(215,183,122,.65);font-family:Georgia,serif;font-size:11px;letter-spacing:4px}
+
+/* 每页底部进入下一页按钮 */
+.next-page-wrap{display:flex;justify-content:center;margin-top:36px;margin-bottom:24px}
+.next-page-btn{padding:12px 28px;border:1px solid var(--gold);background:rgba(215,183,122,.12);border-radius:30px;color:var(--gold-light);font-size:13px;letter-spacing:2px;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:8px}
+.next-page-btn:active{background:rgba(215,183,122,.26);transform:scale(.97)}
+
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.slide.active .animate{animation:fadeUp .75s both}
+.slide.active .delay1{animation-delay:.12s}
+.slide.active .delay2{animation-delay:.24s}
+.slide.active .delay3{animation-delay:.36s}
+#navigation{position:fixed;bottom:17px;left:0;right:0;z-index:95;display:flex;align-items:center;justify-content:space-between;padding:0 24px;pointer-events:none}
+.nav-btn{pointer-events:auto;border:1px solid rgba(215,183,122,.28);border-radius:50%;width:34px;height:34px;background:rgba(33,7,13,.75);color:var(--gold-light);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+.nav-btn:disabled{opacity:.25;cursor:default}
+.page-number{font-size:10px;color:rgba(245,237,223,.55);letter-spacing:3px}
+.page-number span{color:var(--gold)}
+.sparkle{position:fixed;width:2px;height:2px;border-radius:50%;background:var(--gold-light);opacity:.5;pointer-events:none;box-shadow:0 0 8px 2px rgba(215,183,122,.2);animation:twinkle 3s infinite ease-in-out}
+@media(min-width:600px){.slide{padding-left:45px;padding-right:45px}.content{max-width:480px}.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.person-photo{height:155px}.overseas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:380px){.word-cloud{gap:23px}.cloud-secondary{gap:15px 18px}.cloud-middle{gap:16px 17px}.cloud-middle span{font-size:14px}.keyword-footer{margin-top:35px}}
+@media(max-height:700px){.slide{padding-top:49px;padding-bottom:75px}.cover{min-height:580px}.cover-year{margin-top:35px}.primary-btn{margin-top:25px}.person-photo{height:115px}.photo-frame img{height:180px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="progress"><div id="progress-bar"></div></div>
+  <div id="top-info"><span class="brand">SECTION P12</span><span>ANNUAL REPORT · 2026</span></div>
+  <div id="dots"></div>
+  <main id="slides">
+
+    <section class="slide active" data-title="封面">
+      <div class="content cover">
+        <div class="cover-label animate">SECTION P12</div>
+        <h1 class="animate delay1">2026<span>我们的年度报告</span></h1>
+        <p class="cover-sub animate delay2">这一年，值得存个档。</p>
+        <p class="cover-year animate delay2">A YEAR TO REMEMBER</p>
+        <button class="primary-btn animate delay3" onclick="goTo(1)">开启年度报告 →</button>
+        <div class="cover-deco">SECTION · PEOPLE · MOMENTS</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="开篇">
+      <div class="content intro">
+        <div class="intro-mark animate">“</div>
+        <p class="eyebrow animate delay1">A YEAR IN REVIEW</p>
+        <div class="intro-text animate delay2">
+          这一年，没有太多<br>惊天动地。<br><br>
+          更多是一篇篇稿子、<br>一次次沟通、<br>一天天并肩。<br><br>
+          把这一年摊开看，<br><span>里面都是我们。</span>
+        </div>
+        <div class="intro-foot animate delay3">每一个普通的日子，都有值得记录的瞬间。</div>
+        <div class="next-page-wrap animate delay3">
+          <button class="next-page-btn" onclick="goTo(2)">下一页 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="新伙伴">
+      <div class="content">
+        <p class="chapter animate">CHAPTER 01 / NEW FACES</p>
+        <h2 class="section-title animate delay1">新伙伴，<br>新同频</h2>
+        <p class="section-subtitle animate delay2">2026，Section P12 新增 5 位新伙伴。</p>
+        <div class="people-grid animate delay2">
+          <div class="person-card"><div class="person-photo"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/Yao%20Yao.jpg" alt="姚瑶" loading="lazy"></div><div class="person-info"><div class="person-group">P12G1</div><div class="person-name">姚瑶</div></div></div>
+          <div class="person-card"><div class="person-photo"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/Tanya%20Yang.jpg" alt="杨丹" loading="lazy"></div><div class="person-info"><div class="person-group">P12G1</div><div class="person-name">杨丹</div></div></div>
+          <div class="person-card"><div class="person-photo"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/Yiwen%20Zhang.jpg" alt="张译文" loading="lazy"></div><div class="person-info"><div class="person-group">P12G2</div><div class="person-name">张译文</div></div></div>
+          <div class="person-card"><div class="person-photo"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/Tianrui%20Shang.jpg" alt="尚天瑞" loading="lazy"></div><div class="person-info"><div class="person-group">P12G3</div><div class="person-name">尚天瑞</div></div></div>
+          <div class="person-card"><div class="person-photo"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/Yimeng%20Hui.jpg" alt="回祎萌" loading="lazy"></div><div class="person-info"><div class="person-group">P12G4</div><div class="person-name">回祎萌</div></div></div>
+        </div>
+        <div class="welcome animate delay3">欢迎加入 P12，让科室又热闹了一点。</div>
+        <div class="memory-block animate">
+          <div class="memory-heading"><h3>一起做灯笼，一起交流</h3><span>01 / THAILAND</span></div>
+          <div class="photo-frame"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/Thailand.jpg" alt="泰国小组中秋灯笼活动" loading="lazy"></div>
+          <p class="memory-desc">泰国小组：一起做中秋灯笼、交流文化。语言不同没关系，认真和热情是通用的。</p>
+        </div>
+        <div class="memory-block animate">
+          <div class="memory-heading"><h3>共同见证，三十周年</h3><span>02 / 30TH ANNIVERSARY</span></div>
+          <div class="photo-frame"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/30th.jpg" alt="公司30周年庆" loading="lazy"></div>
+          <p class="memory-desc">今年，我们还共同迎来公司30周年庆。三十年很长，能参与其中一段，很值得。</p>
+        </div>
+        <div class="next-page-wrap animate delay3">
+          <button class="next-page-btn" onclick="goTo(3)">下一页 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide achievement-slide" data-title="稳步向前">
+      <div class="content">
+        <p class="chapter animate">CHAPTER 02 / STEADY PROGRESS</p>
+        <h2 class="section-title animate delay1">稳扎稳打，<br>也稳步向前</h2>
+        <p class="chapter-intro animate delay2">稿件很多，节奏越来越快。<br>规则细碎，质量一直守住。</p>
+        <div class="rate-card animate delay2">
+          <div class="rate-label">SECTION · 全年人均完成率</div>
+          <div class="rate-numbers">
+            <div class="rate-number"><strong>107.89%</strong><small>2025</small></div>
+            <div class="rate-arrow">→</div>
+            <div class="rate-number"><strong>117.73%</strong><small>2026</small></div>
+          </div>
+          <div class="rate-improve">↑ 进步近 10%</div>
+          <div class="rate-note">Section P12 · 2026</div>
+        </div>
+        <div class="sub-heading"><h3>季度评优</h3></div>
+        <div class="quarter-grid">
+          <div class="quarter-card">
+            <div class="quarter">Q1</div>
+            <div class="award"><strong>最佳新人</strong><span>P12G2 刘韵瑶</span></div>
+            <div class="award"><strong>最佳校对编辑</strong><span>P12G2 王琳</span><span>P12G4 李凤爽</span></div>
+            <div class="award"><strong>最佳科长</strong><span>刘姗娜</span></div>
+          </div>
+          <div class="quarter-card">
+            <div class="quarter">Q2</div>
+            <div class="award"><strong>质量之星</strong><span>P12G3 张嘉伟</span></div>
+            <div class="award"><strong>最佳校对编辑</strong><span>P12G4 李凤爽</span></div>
+            <div class="award"><strong>最佳科长</strong><span>刘姗娜</span></div>
+          </div>
+          <div class="quarter-card"><div class="quarter">Q3</div><div class="award"><strong>质量之星</strong><span>P12G4 邵一鸣</span></div></div>
+          <div class="quarter-card"><div class="quarter">Q4</div><div class="award"><strong>季度评优</strong><span class="pending">待评选</span></div></div>
+        </div>
+        <div class="sub-heading"><h3>部门贡献</h3></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-number">17</div><div class="stat-desc">累计参加测试项目</div></div>
+          <div class="stat-card"><div class="stat-number">24</div><div class="stat-desc">测试参与人次</div></div>
+          <div class="stat-card"><div class="stat-number">4 人</div><div class="stat-desc">部门级别培训讲师</div></div>
+          <div class="stat-card"><div class="stat-number">1 场</div><div class="stat-desc">APW</div></div>
+        </div>
+        <p class="contribution-copy">这些数字不负责煽情，只负责记录：<br>每一场测试、每一次培训、每一场 APW，都有大家认真投入的身影。</p>
+        <div class="sub-heading"><h3>外派带教</h3></div>
+        <div class="overseas-grid">
+          <div class="overseas-card"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/serbia.jpg" alt="塞尔维亚外派带教" loading="lazy"><div class="overseas-place">塞尔维亚</div><div class="overseas-person">P12G2 魏若莹<br>P12G4 李凤爽</div></div>
+          <div class="overseas-card"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/lingxuan-c.jpg" alt="罗马尼亚外派带教" loading="lazy"><div class="overseas-place">罗马尼亚</div><div class="overseas-person">P12G2 许凌暄</div></div>
+          <div class="overseas-card"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/jolly.jpg" alt="泰国外派带教" loading="lazy"><div class="overseas-place">泰国</div><div class="overseas-person">P12G2 王琳</div></div>
+        </div>
+        <div class="sub-heading"><h3>跨部门带教 AE</h3></div>
+        <div class="training-list">
+          <div class="training-item"><span>P12G4 徐凌峰</span><strong>带教 2 人</strong></div>
+          <div class="training-item"><span>P12G2 邓晓霞</span><strong>带教 1 人</strong></div>
+          <div class="training-item"><span>P12G1 王冬怡</span><strong>带教 3 人</strong></div>
+        </div>
+        <div class="sub-heading"><h3>每一份认真，都值得被看见</h3></div>
+        <div class="sub-heading"><h3>平凡的日子，也闪着光</h3></div>
+        <div class="next-page-wrap animate delay3">
+          <button class="next-page-btn" onclick="goTo(4)">下一页 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="一起出发">
+      <div class="content">
+        <p class="chapter animate">CHAPTER 03 / TOGETHER</p>
+        <h2 class="section-title animate delay1">一起出发，<br>一起到达</h2>
+        <p class="section-subtitle animate delay2">北京野生动物园 · 环球影城</p>
+        <div class="photo-frame travel-photo animate delay2"><img src="https://testingcf.jsdelivr.net/gh/Silvia632/-H5-images@main/%E5%85%A8%E5%91%98%E5%90%88%E7%85%A7.jpg" alt="全员合照" loading="lazy"></div>
+        <div class="travel-title animate delay3">RAINY DAY, HAPPY PEOPLE.</div>
+        <div class="travel-copy animate delay3">环球那天下了大雨，<br>但热情没被淋湿。<br><br>明年，争取走出北京，<br>也争取赶上阳光灿烂。<br><br><span>去远一点的地方，继续一起。</span></div>
+        <div class="travel-end">MORE JOURNEYS AHEAD</div>
+        <div class="next-page-wrap animate delay3">
+          <button class="next-page-btn" onclick="goTo(5)">下一页 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="年度关键词">
+      <div class="content keyword-page">
+        <p class="chapter animate">2026 / OUR KEYWORDS</p>
+        <h2 class="section-title animate delay1">这一年的关键词</h2>
+        <p class="section-subtitle animate delay1">2026，我们的年度关键词是</p>
+        <div class="word-cloud animate delay2">
+          <div class="cloud-main">稳进</div>
+          <div class="cloud-secondary">
+            <span>效率</span><span>质量</span><span>成长</span><span>同频</span>
+          </div>
+          <div class="cloud-middle">
+            <span>创新</span><span>沉淀</span><span>默契</span>
+            <span>认真</span><span>踏实</span><span>靠谱</span>
+          </div>
+        </div>
+        <div class="keyword-footer animate delay3">2026，谢谢每一个你。</div>
+        <div class="next-page-wrap animate delay3">
+          <button class="next-page-btn" onclick="goTo(6)">下一页 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="新年快乐">
+      <div class="content final-page">
+        <div class="final-star">✦</div>
+        <h2 class="animate">2026，<br><span>谢谢每一个你。</span></h2>
+        <div class="final-line"></div>
+        <h2 class="animate delay1">2027，<br>继续并肩。</h2>
+        <p class="final-copy animate delay2">新年快乐，<br>顺顺当当。</p>
+        <div class="final-sign animate delay3">SECTION P12 · 2026</div>
+        <button class="primary-btn animate delay3" onclick="restart()">↺ 重新播放</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="navigation">
+    <button class="nav-btn" id="prev" aria-label="上一页">‹</button>
+    <div class="page-number"><span id="current">01</span> / 07</div>
+    <button class="nav-btn" id="next" aria-label="下一页">›</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const dotsContainer = document.getElementById("dots");
+  const progressBar = document.getElementById("progress-bar");
+  const currentLabel = document.getElementById("current");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  let currentIndex = 0;
+  let touchStartX = 0, touchStartY = 0;
+  let isAnimating = false;
+  const total = slides.length;
+
+  slides.forEach((slide, index) => {
+    const dot = document.createElement("button");
+    dot.className = "dot" + (index === 0 ? " active" : "");
+    dot.setAttribute("aria-label", "第 " + (index + 1) + " 页");
+    dot.addEventListener("click", () => goTo(index));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = Array.from(dotsContainer.children);
+
+  function updateNavigation() {
+    currentLabel.textContent = String(currentIndex + 1).padStart(2, "0");
+    progressBar.style.width = ((currentIndex + 1) / total * 100) + "%";
+    dots.forEach((dot, index) => dot.classList.toggle("active", index === currentIndex));
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === total - 1;
+  }
+
+  function goTo(index) {
+    if (isAnimating) return;
+    index = Math.max(0, Math.min(total - 1, index));
+    if (index === currentIndex) return;
+    isAnimating = true;
+    const oldIndex = currentIndex;
+    slides[oldIndex].classList.remove("active");
+    slides[oldIndex].classList.toggle("prev", index < oldIndex);
+    currentIndex = index;
+    const newSlide = slides[currentIndex];
+    newSlide.classList.remove("prev");
+    newSlide.classList.add("active");
+    newSlide.scrollTop = 0;
+    updateNavigation();
+    setTimeout(() => { isAnimating = false; }, 520);
+  }
+  function next() { if (currentIndex < total - 1) goTo(currentIndex + 1); }
+  function prev() { if (currentIndex > 0) goTo(currentIndex - 1); }
+  function restart() {
+    slides.forEach(slide => {
+      slide.classList.remove("active", "prev");
+      slide.scrollTop = 0;
+    });
+    currentIndex = 0;
+    slides[0].classList.add("active");
+    updateNavigation();
+  }
+  window.goTo = goTo;
+  window.restart = restart;
+  prevBtn.addEventListener("click", prev);
+  nextBtn.addEventListener("click", next);
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next();
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") prev();
+  });
+
+  const app = document.getElementById("app");
+  app.addEventListener("touchstart", event => {
+    touchStartX = event.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
+  }, { passive: true });
+  app.addEventListener("touchend", event => {
+    const deltaX = event.changedTouches[0].screenX - touchStartX;
+    const deltaY = event.changedTouches[0].screenY - touchStartY;
+    if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+      if (deltaX < 0) next(); else prev();
+    }
+  }, { passive: true });
+
+  const names = [
+    "Doria Wang","Eulalia Deng","Giselle Zhang","Glora He","Janie Wei",
+    "Jeanette Liu","Jewel Wang","Jolly Wang","Jovita Jiao","Justice Xu",
+    "Kathleen Xu","Lingxuan Xu","Morrow Zhang","Nannie Kang","Nara Yan",
+    "Romy Zhao","Ross Dong","Silas Chen","Theresa Yan","Xiaoxia Deng",
+    "Yetta Li","Yiming Shao","Yueyang Zhang","Zandra Zhang"
+  ];
+  const cloud = document.getElementById("wordcloud");
+  let seed = 2026;
+  function random() {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  }
+  names.forEach(name => {
+    const word = document.createElement("span");
+    word.className = "cloud-word";
+    word.textContent = name;
+    word.style.left = (2 + random() * 76) + "%";
+    word.style.top = (4 + random() * 83) + "%";
+    word.style.fontSize = (10 + random() * 10) + "px";
+    word.style.opacity = 0.10 + random() * 0.12;
+    word.style.transform = "rotate(" + ((random() - .5) * 12) + "deg)";
+    cloud.appendChild(word);
+  });
+
+  for (let i = 0; i < 13; i++) {
+    const star = document.createElement("span");
+    star.className = "sparkle";
+    star.style.left = (5 + Math.random() * 90) + "%";
+    star.style.top = (5 + Math.random() * 90) + "%";
+    star.style.animationDelay = (Math.random() * 3) + "s";
+    app.appendChild(star);
+  }
+  updateNavigation();
+})();
+</script>
+</body>
+</html>
